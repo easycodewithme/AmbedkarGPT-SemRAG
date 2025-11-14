@@ -1,0 +1,8 @@
+langchain
+langchain-community
+chromadb
+sentence-transformers
+langchain-text-splitters
+langchain-community
+chromadb
+sentence-transformers
