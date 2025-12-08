@@ -1,0 +1,40 @@
+# SemRAG Configuration
+# Hyperparameters for AmbedkarGPT
+
+# Semantic Chunking (Algorithm 1)
+chunking:
+  threshold: 0.6              # Cosine distance threshold for breaking chunks
+  buffer_size: 1              # Sentence buffer size for BufferMerge
+  max_tokens: 1024            # Maximum tokens per chunk
+  sub_chunk_size: 128         # Token size for splitting oversized chunks
+  overlap: 32                 # Token overlap between sub-chunks
+  min_chunk_chars: 500        # Minimum characters before allowing split
+
+# Knowledge Graph
+graph:
+  spacy_model: "en_core_web_sm"    # SpaCy NER model
+  max_communities: 50              # Max communities for summary generation
+
+# Retrieval (Equations 4 & 5)
+retrieval:
+  tau_e: 0.25                 # Entity similarity threshold (Equation 4)
+  tau_d: 0.20                 # Chunk-entity similarity threshold (Equation 4)
+  local_k: 30                 # Number of local chunks to retrieve
+  global_k: 3                 # Number of community summaries to retrieve
+  keyword_boost: 0.3          # Boost for entities appearing in query
+
+# LLM
+llm:
+  model: "mistral"            # Ollama model name
+  temperature: 0.2            # Generation temperature
+  max_tokens: 1024            # Max response tokens
+
+# Embeddings
+embeddings:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "auto"              # auto, cuda, or cpu
+
+# Paths
+paths:
+  data_dir: "data"
+  source: "Ambedkar_book.pdf"

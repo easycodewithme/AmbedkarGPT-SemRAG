@@ -1,8 +1,30 @@
+# SemRAG Architecture Dependencies
+# Core LangChain (minimal usage)
 langchain
 langchain-community
+
+# Vector Store
 chromadb
+
+# Embeddings
 sentence-transformers
-langchain-text-splitters
-langchain-community
-chromadb
-sentence-transformers
+
+# NLP
+spacy
+nltk
+
+# Graph
+networkx
+python-louvain
+
+# PDF Processing
+PyMuPDF
+
+# HTTP Client (for Ollama API)
+requests
+
+# Progress bars
+tqdm
+
+# NumPy
+numpy
